@@ -1,0 +1,28 @@
+# Development image for Glaude.AI. Everything needed to build, test, run and measure
+# coverage lives here, so nothing has to be installed on the host. Fedora 45 matches the
+# host, so binaries built here run there against the same GTK/WebKit.
+FROM registry.fedoraproject.org/fedora:45
+
+RUN dnf -y install --setopt=install_weak_deps=False \
+      gcc pkgconf-pkg-config git which findutils tar gzip curl procps-ng \
+      gtk4-devel libadwaita-devel glib2-devel webkitgtk6.0-devel \
+      weston mesa-dri-drivers dbus-daemon dbus-tools \
+      adwaita-icon-theme adwaita-sans-fonts glib-networking ca-certificates \
+      desktop-file-utils appstream rustup \
+    && dnf clean all
+
+# Rust from rustup so llvm-tools matches rustc's LLVM (needed by cargo-llvm-cov).
+# libdbus needs a machine id to start the private session bus used by the tests.
+RUN mkdir -p /var/lib/dbus && dbus-uuidgen > /var/lib/dbus/machine-id
+
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
+RUN rustup-init -y --no-modify-path --profile minimal \
+      --component clippy,rustfmt,llvm-tools-preview \
+    && curl -fsSL https://github.com/taiki-e/cargo-llvm-cov/releases/latest/download/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz \
+       | tar xz -C /opt/cargo/bin \
+    && cargo install --locked cargo-mutants \
+    && chmod -R a+rwX /opt/rustup /opt/cargo
+
+# The dependency cache lives in a volume; keep it out of CARGO_HOME's binaries.
+ENV CARGO_HOME=/cargo PATH=/opt/cargo/bin:$PATH
+WORKDIR /src

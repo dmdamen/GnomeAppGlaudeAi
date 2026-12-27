@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["crates/glaude-ai-core", "crates/glaude-ai"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+
+[workspace.dependencies]
+glaude-ai-core = { path = "crates/glaude-ai-core" }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_7"] }
+webkit = { package = "webkit6", version = "0.6", features = ["v2_44"] }
+url = "2"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Glaude.AI
+Comment=Chat with Claude in a GNOME window (unofficial)
+Exec=glaude-ai
+Icon=io.github.dmdamen.GlaudeAi
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Network;Chat;
+Keywords=claude;ai;assistant;chat;
+StartupNotify=true

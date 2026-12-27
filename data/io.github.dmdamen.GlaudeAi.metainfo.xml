@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dmdamen.GlaudeAi</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <name>Glaude.AI</name>
+  <summary>Chat with Claude in a GNOME window</summary>
+  <developer id="io.github.dmdamen">
+    <name>Dennis Damen</name>
+  </developer>
+  <description>
+    <p>
+      Shows claude.ai in its own window that looks and behaves like a GNOME app:
+      Adwaita fonts and colours, your accent colour, light and dark style, native
+      downloads and notifications.
+    </p>
+    <p>
+      This is an unofficial app. It is not affiliated with or endorsed by Anthropic.
+      Claude is a trademark of Anthropic.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/dmdamen/GlaudeAi</url>
+  <launchable type="desktop-id">io.github.dmdamen.GlaudeAi.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-27"/>
+  </releases>
+</component>
