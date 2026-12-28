@@ -376,7 +376,7 @@ pub fn about() -> adw::AboutDialog {
         .version(env!("CARGO_PKG_VERSION"))
         .developer_name("Dennis Damen")
         .comments("claude.ai in a GNOME window.\n\nUnofficial: not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.")
-        .website("https://github.com/dmdamen/GlaudeAi")
+        .website("https://github.com/dmdamen/GnomeAppGlaudeAi")
         .license_type(gtk::License::Gpl20Only)
         .build()
 }
