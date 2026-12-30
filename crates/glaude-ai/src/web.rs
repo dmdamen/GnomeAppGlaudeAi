@@ -33,6 +33,9 @@ pub fn session(data: &Path, cache: &Path) -> NetworkSession {
             &data.join("cookies.sqlite").to_string_lossy(),
             webkit::CookiePersistentStorage::Sqlite,
         );
+        // Artifacts run in a frame from another domain and refuse to open without cookies,
+        // which WebKitGTK denies such frames by default.
+        cookies.set_accept_policy(webkit::CookieAcceptPolicy::Always);
     }
     session
 }

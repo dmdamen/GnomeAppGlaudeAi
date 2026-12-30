@@ -50,6 +50,7 @@ fn answer(stream: TcpStream) -> std::io::Result<()> {
             "200 OK",
             "<title>Pushy</title><a id=a href='https://example.com/link'>x</a><script>a.click(); location.href = 'mailto:a@example.com'</script>",
         ),
+        "/embedded" => ("200 OK", "<script>document.hasStorageAccess().then(a => parent.postMessage(a, '*'))</script>"),
         "/sso" => ("200 OK", "<title>Company login</title>"),
         _ => ("200 OK", PAGE),
     };
@@ -308,6 +309,24 @@ fn a_foreign_page_shows_its_host() {
     w.window.close();
 }
 
+fn embedded_content_may_keep_cookies() {
+    let env = Env::new();
+    let w = env.loaded();
+    // Artifacts come from another domain than the site; here that is localhost. Real cookies
+    // in such a frame need HTTPS, so the page asks whether it may have them.
+    let frame = format!("{}embedded", env.home.replace("127.0.0.1", "localhost"));
+    js(
+        &w,
+        &format!(
+            "addEventListener('message', e => window.said = e.data);
+             document.body.append(Object.assign(document.createElement('iframe'), {{src: '{frame}'}})); ''"
+        ),
+    );
+    wait_until("the frame", || js(&w, "String(window.said)") != "undefined");
+    assert_eq!(js(&w, "String(window.said)"), "true");
+    w.window.close();
+}
+
 fn site_popups_get_a_window() {
     let env = Env::new();
     let w = env.loaded();
@@ -494,6 +513,7 @@ fn main() {
         the_header_offers_every_action,
         links_within_the_site_stay_and_back_returns,
         a_foreign_page_shows_its_host,
+        embedded_content_may_keep_cookies,
         site_popups_get_a_window,
         downloads_are_saved_and_announced,
         a_failed_download_says_so,
